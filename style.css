@@ -1,0 +1,221 @@
+/* --- Paleta de Colores e Identidad Kids --- */
+:root {
+    --bg-body: #f3f4f6;
+    --card-bg: #ffffff;
+    --texto-color: #2d3436;
+    --rojo-fuerte: #ff4757;
+    --rojo-suave: #ffeae3;
+    --verde-fuerte: #2ed573;
+    --verde-suave: #e8fcf1;
+    --font-kids: 'Comic Neue', cursive, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-kids);
+    background-color: var(--bg-body);
+    color: var(--texto-color);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    border: 3px solid #f1f2f6;
+}
+
+/* --- Encabezado --- */
+.app-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.titulo-salon {
+    font-size: 2.8rem;
+    color: #ff6b6b;
+    letter-spacing: 1px;
+}
+
+#dinamico-subtitulo {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+.btn-regresar {
+    margin-top: 15px;
+    background-color: #54a0ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-family: var(--font-kids);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(84, 160, 255, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn-regresar:hover {
+    transform: scale(1.03);
+}
+
+/* --- Leyenda --- */
+.leyenda-contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 25px;
+    background-color: #f8f9fa;
+    padding: 12px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.muestra-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* --- Clases de Estado de los Fines de Semana --- */
+.verde-ok {
+    background-color: var(--verde-suave);
+    border: 3px solid var(--verde-fuerte);
+    color: #1b743b;
+}
+
+.rojo-no {
+    background-color: var(--rojo-suave);
+    border: 3px solid var(--rojo-fuerte);
+    color: #b71c1c;
+}
+
+.dia-semana-neutro {
+    background-color: #f1f2f6;
+    color: #a4b0be;
+}
+
+/* --- Pantalla 1: Cuadrícula Anual (12 Meses) --- */
+.seccion-año-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.tarjeta-mes-almanaque {
+    background-color: #f9f9f9;
+    border: 2px solid #edeff1;
+    padding: 20px 10px;
+    border-radius: 16px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #2f3542;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tarjeta-mes-almanaque:hover {
+    background-color: #ffeaa7;
+    border-color: #f1c40f;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+/* --- Pantalla 2: Calendario Mensual Expandido --- */
+.cabecera-dias-semana, .cuadrilla-num-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.cabecera-dias-semana {
+    font-weight: bold;
+    color: #a4b0be;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.celda-dia-numerica {
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-radius: 14px;
+    border: 3px solid transparent;
+    transition: transform 0.1s;
+}
+
+.celda-dia-numerica:active {
+    transform: scale(0.95);
+}
+
+.celda-vacia {
+    background-color: transparent;
+}
+
+/* --- NUEVO: Tarjeta de Detalles del Evento --- */
+.panel-evento-info {
+    margin-top: 25px;
+    background-color: #f8f9fa;
+    border-left: 6px solid #54a0ff;
+    padding: 15px;
+    border-radius: 12px;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.instruccion-evento {
+    color: #7f8c8d;
+    text-align: center;
+    font-style: italic;
+}
+
+.evento-titulo-status {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.evento-detalles {
+    font-size: 1rem;
+    color: #57606f;
+}
+
+/* Clases de Control Visibilidad */
+.oculto { display: none !important; }
+
+/* Responsive */
+@media (max-width: 500px) {
+    .seccion-año-grid { grid-template-columns: repeat(2, 1fr); }
+    .app-container { padding: 15px; }
+    .celda-dia-numerica { font-size: 1rem; }
+}

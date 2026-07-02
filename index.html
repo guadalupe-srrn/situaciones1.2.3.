@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids - Sistema de Reservas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght=400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="titulo-salon">🎈 KIDS 🎈</h1>
+            <h2 id="dinamico-subtitulo">Almanaque de Disponibilidad 2026</h2>
+            <button id="btn-regresar" class="btn-regresar oculto">⬅ Ver Todos los Meses</button>
+        </header>
+
+        <div class="leyenda-contenedor">
+            <div class="leyenda-item">
+                <span class="muestra-color verde-ok"></span>
+                <span>Finde Disponible</span>
+            </div>
+            <div class="leyenda-item">
+                <span class="muestra-color rojo-no"></span>
+                <span>Finde Ocupado</span>
+            </div>
+        </div>
+
+        <main id="pantalla-año" class="seccion-año-grid">
+            </main>
+
+        <main id="pantalla-mes" class="seccion-mes-calendario oculto">
+            <div class="cabecera-dias-semana">
+                <div>L</div><div>M</div><div>M</div><div>J</div><div>V</div><div>S</div><div>D</div>
+            </div>
+            <div id="contenedor-dias-mes" class="cuadrilla-num-dias"></div>
+
+            <section id="detalle-evento" class="panel-evento-info">
+                <p class="instruccion-evento">👉 Toca un fin de semana para ver el detalle del evento.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
